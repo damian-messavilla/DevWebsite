@@ -27,11 +27,11 @@ const textureLoader = new THREE.TextureLoader();
 
 // 3. Materials & Geometries
 // Earth
-const earthGeometry = new THREE.SphereGeometry(1.5, 64, 64);
+const earthGeometry = new THREE.SphereGeometry(1.5, 256, 256);
 const earthMaterial = new THREE.MeshPhongMaterial({
-  map: textureLoader.load('assets/textures/earth_atmos_2048.jpg'),
+  map: textureLoader.load('assets/textures/8k_earth_daymap.jpg'),
   normalMap: textureLoader.load('assets/textures/earth_normal_2048.jpg'),
-  normalScale: new THREE.Vector2(0.8, 0.8),
+  normalScale: new THREE.Vector2(2.5, 2.5),
   specularMap: textureLoader.load('assets/textures/earth_specular_2048.jpg'),
   specular: new THREE.Color('grey'),
   shininess: 35
@@ -40,7 +40,7 @@ const earth = new THREE.Mesh(earthGeometry, earthMaterial);
 scene.add(earth);
 
 // Clouds
-const cloudGeometry = new THREE.SphereGeometry(1.51, 64, 64);
+const cloudGeometry = new THREE.SphereGeometry(1.51, 256, 256);
 const cloudMaterial = new THREE.MeshPhongMaterial({
   map: textureLoader.load('assets/textures/earth_clouds_1024.png'),
   transparent: true,
@@ -70,7 +70,7 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.05;
 controls.enablePan = false;
-controls.minDistance = 2;
+controls.minDistance = 1.55; // Allow zooming very close to the surface
 controls.maxDistance = 10;
 
 // 6. Starry Background
